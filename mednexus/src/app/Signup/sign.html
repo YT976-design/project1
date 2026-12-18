@@ -1,0 +1,97 @@
+<div class="flex-1 flex items-center justify-center px-4 py-8 bg-gradient-to-b from-navy-900 to-navy-800">
+  <div class="w-full max-w-[440px] bg-navy-800/70 backdrop-blur-md border border-white/10 rounded-2xl p-8 shadow-lg">
+    <div class="text-center mb-6">
+      <h1 class="text-2xl font-bold text-white mb-2">Sign-up</h1>
+      <p class="text-sm text-slate-300">Welcome! Please fill in the form to create an account.</p>
+    </div>
+
+    <form #signForm="ngForm" (ngSubmit)="onSubmit(signForm)" novalidate class="flex flex-col gap-3">
+      <div class="flex flex-col gap-1">
+        <label for="fname" class="text-xs font-medium text-slate-300">First Name</label>
+        <input type="text" id="fname" name="fname" [(ngModel)]="fname" #fnameInput="ngModel" required placeholder="Your First Name"
+          [class.border-urgent]="(submitted || fnameInput.touched) && fnameInput.invalid"
+          class="w-full bg-navy-900/80 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-sky-brand" />
+        @if ((submitted || fnameInput.touched) && fnameInput.errors?.['required']) {
+          <p class="text-urgent text-xs">First Name required</p>
+        }
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label for="lname" class="text-xs font-medium text-slate-300">Last Name</label>
+        <input type="text" id="lname" name="lname" [(ngModel)]="lname" #lnameInput="ngModel" required placeholder="Your Last Name"
+          [class.border-urgent]="(submitted || lnameInput.touched) && lnameInput.invalid"
+          class="w-full bg-navy-900/80 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-sky-brand" />
+        @if ((submitted || lnameInput.touched) && lnameInput.errors?.['required']) {
+          <p class="text-urgent text-xs">Last Name required</p>
+        }
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label for="email" class="text-xs font-medium text-slate-300">Email address</label>
+        <div class="relative flex items-center">
+          <span class="absolute left-3.5 text-sm text-slate-400 pointer-events-none">✉</span>
+          <input type="email" id="email" name="email" [(ngModel)]="email" #emailInput="ngModel" required placeholder="someone@example.com"
+            [class.border-urgent]="(submitted || emailInput.touched) && emailInput.invalid"
+            class="w-full bg-navy-900/80 border border-white/15 rounded-xl pl-10 pr-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-sky-brand" />
+        </div>
+        @if ((submitted || emailInput.touched) && emailInput.errors?.['required']) {
+          <p class="text-urgent text-xs">Email address required</p>
+        }
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label for="password" class="text-xs font-medium text-slate-300">Password</label>
+        <div class="relative flex items-center">
+          <span class="absolute left-3.5 text-sm text-slate-400 pointer-events-none">🔒</span>
+          <input [type]="showPassword ? 'text' : 'password'" id="password" name="password" [(ngModel)]="password" #passwordInput="ngModel" required minlength="5" placeholder="Enter your password"
+            [class.border-urgent]="(submitted || passwordInput.touched) && passwordInput.invalid"
+            class="w-full bg-navy-900/80 border border-white/15 rounded-xl pl-10 pr-10 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-sky-brand" />
+          <button type="button" (click)="showPassword = !showPassword" class="absolute right-3.5 text-sm text-white/70 hover:text-white cursor-pointer">
+            {{ showPassword ? '⌣' : '👁' }}
+          </button>
+        </div>
+        @if ((submitted || passwordInput.touched) && passwordInput.errors?.['required']) {
+          <p class="text-urgent text-xs">Password required</p>
+        }
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label for="confpassword" class="text-xs font-medium text-slate-300">Confirm password</label>
+        <div class="relative flex items-center">
+          <span class="absolute left-3.5 text-sm text-slate-400 pointer-events-none">🔒</span>
+          <input [type]="showConfirmPassword ? 'text' : 'password'" id="confpassword" name="confpassword" [(ngModel)]="confirmPassword" #confPasswordInput="ngModel" required minlength="5" placeholder="Confirm your password"
+            [class.border-urgent]="(submitted || confPasswordInput.touched) && confPasswordInput.invalid"
+            class="w-full bg-navy-900/80 border border-white/15 rounded-xl pl-10 pr-10 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-sky-brand" />
+          <button type="button" (click)="showConfirmPassword = !showConfirmPassword" class="absolute right-3.5 text-sm text-white/70 hover:text-white cursor-pointer">
+            {{ showConfirmPassword ? '⌣' : '👁' }}
+          </button>
+        </div>
+        @if ((submitted || confPasswordInput.touched) && confPasswordInput.errors?.['required']) {
+          <p class="text-urgent text-xs">Confirm password required</p>
+        }
+      </div>
+
+      @if (errorMessage) {
+        <p class="text-urgent text-xs">{{ errorMessage }}</p>
+      }
+
+      <div class="flex flex-col gap-1">
+        <label for="bday" class="text-xs font-medium text-slate-300">Birthday</label>
+        <input type="date" id="bday" name="bday" [(ngModel)]="bday" #bdayInput="ngModel" required
+          [class.border-urgent]="(submitted || bdayInput.touched) && bdayInput.invalid"
+          class="w-full bg-navy-900/80 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white [color-scheme:dark] focus:outline-none focus:border-sky-brand" />
+        @if ((submitted || bdayInput.touched) && bdayInput.errors?.['required']) {
+          <p class="text-urgent text-xs">Birthday required</p>
+        }
+      </div>
+
+      <button type="submit" class="w-full h-11 mt-2 bg-sky-brand hover:bg-sky-400 text-navy-900 font-semibold text-sm rounded-xl cursor-pointer">
+        Sign-up
+      </button>
+    </form>
+
+    <p class="text-center text-slate-400 text-xs mt-4">
+      Already have an account? <a routerLink="/login" class="text-sky-brand hover:underline font-medium">Log-in</a>
+    </p>
+  </div>
+</div>

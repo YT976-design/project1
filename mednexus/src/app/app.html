@@ -1,0 +1,27 @@
+<div class="min-h-screen flex flex-col bg-navy-900 text-white">
+  <header class="bg-navy-900/95 border-b border-white/10 px-6 md:px-12 py-3.5 flex justify-between items-center">
+    <a routerLink="/" class="flex items-center gap-2.5 text-white text-lg font-semibold">
+      <span class="bg-navy-800 border border-white/15 rounded-lg px-2 py-1 text-sm">💓</span>
+      <span>MedNexus</span>
+    </a>
+
+    <nav class="flex items-center gap-6">
+      <a routerLink="/services" class="text-slate-300 hover:text-sky-brand text-sm transition-colors">Services</a>
+      <a routerLink="/location" class="text-slate-300 hover:text-sky-brand text-sm transition-colors">Location</a>
+      <a routerLink="/contact" class="text-slate-300 hover:text-sky-brand text-sm transition-colors">Contact</a>
+      <a routerLink="/urgent" class="bg-urgent/15 hover:bg-urgent/25 border border-urgent/50 text-urgent text-xs font-medium px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition-colors">
+        <span>🚨</span>
+        <span>Urgent</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="flex-1 flex flex-col">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="bg-navy-900 border-t border-white/10 px-6 md:px-12 py-4 text-slate-400 text-xs flex flex-wrap justify-between gap-2">
+    <p class="m-0">Medical emergency? Call your local emergency number.</p>
+    <p class="m-0">Illustrative doctors &amp; availability — confirm with the hospital.</p>
+  </footer>
+</div>
