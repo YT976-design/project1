@@ -1,0 +1,24 @@
+# Secrets / local config — never commit
+.env
+.env.*
+!.env.example
+**/.env
+!**/.env.example
+
+# Local databases and runtime data
+*.sqlite
+*.sqlite3
+*.db
+mednexus-backend/mednexus
+
+# Dependencies, builds, caches
+**/node_modules
+**/vendor
+mednexus/dist
+mednexus/.angular
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/.venv
+*.log
+.DS_Store

@@ -1,20 +1,106 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
 
+/* Supports `rtl:` variants driven by <html dir="rtl">. */
+@custom-variant rtl (&:where([dir="rtl"], [dir="rtl"] *));
+
+/* ===== MedNexus design tokens (Rapport de conception §3) ===== */
 @theme {
-  --color-navy-900: #0F3557;
-  --color-navy-800: #1B4F7A;
-  --color-sky-brand: #4DB8FF;
-  --color-blue-action: #0A5BD6;
-  --color-ice-blue: #EAF4FF;
-  --color-slate-muted: #5B6B7C;
-  --color-urgent: #E5484D;
-  --color-warning: #F59E0B;
-  --color-success: #22A06B;
-  --font-sans: "Inter", system-ui, Arial, sans-serif;
+  --color-navy-900: #0F3557;   /* Midnight Blue: backgrounds, header, footer, titles */
+  --color-navy-800: #1B4F7A;   /* Deep Blue: gradients, translucent cards */
+  --color-sky-brand: #4DB8FF;  /* Sky Blue: primary buttons, selected day, accents */
+  --color-blue-action: #0A5BD6;/* Action Blue: links, icons, light-card titles */
+  --color-ice-blue: #EAF4FF;   /* Very Light Blue: blocks, slots, chat bubbles */
+  --color-slate-muted: #5B6B7C;/* Slate Gray: secondary text on light surfaces */
+  --color-urgent: #E5484D;     /* Urgent / High priority */
+  --color-urgent-light: #FF9EA1; /* Urgent text on dark backgrounds (AA contrast) */
+  --color-warning: #F59E0B;    /* Medium / Pending / Limited */
+  --color-success: #22A06B;    /* Low / Confirmed / Available */
+  --font-sans: "Inter Variable", "Inter", system-ui, Arial, sans-serif;
+  --radius-card: 20px;
+  --shadow-soft: 0 8px 24px rgb(15 53 87 / 0.15);
 }
 
 @layer base {
+  html { scroll-behavior: smooth; background-color: #0F3557; }
   body {
-    @apply bg-navy-900 text-white font-sans antialiased;
+    @apply min-h-screen font-sans text-white antialiased;
+    background-color: #0F3557;
+    background-image: radial-gradient(1200px 600px at 20% -10%, #1B4F7A 0%, transparent 60%),
+      linear-gradient(160deg, #0F3557 0%, #134169 55%, #0F3557 100%);
+    background-repeat: no-repeat;
   }
+  /* Visible keyboard focus everywhere (WCAG 2.4.7). */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid #4DB8FF;
+    outline-offset: 2px;
+    border-radius: 12px;
+  }
+  button:not(:disabled), [role='button'], summary, label[for] { cursor: pointer; }
+  ::placeholder { color: #7A8796; opacity: 1; }
+  h1, h2, h3 { text-wrap: balance; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8; }
+
+  /* Cards: 16–24 px radius, soft shadow */
+  .card-light { @apply rounded-[20px] bg-white text-navy-900 shadow-[0_8px_24px_rgb(15_53_87/0.15)]; }
+  .card-glass { @apply rounded-[20px] border border-white/15 bg-navy-800/50 backdrop-blur-md shadow-[0_8px_24px_rgb(0_0_0/0.15)]; }
+
+  /* Buttons: 12 px radius, ≥ 44 px high */
+  .btn, .btn-primary, .btn-action, .btn-secondary, .btn-outline, .btn-urgent {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary { @apply bg-sky-brand text-navy-900 hover:bg-[#7ACBFF] active:bg-[#3AA6EE]; }
+  .btn-action { @apply bg-blue-action text-white hover:bg-[#0B4FB8] active:bg-[#09449F]; }
+  .btn-secondary { @apply border border-white/25 bg-transparent text-white hover:border-sky-brand hover:bg-white/10; }
+  .btn-outline { @apply border border-blue-action/30 bg-white text-blue-action hover:bg-ice-blue; }
+  .btn-urgent { @apply border border-urgent bg-urgent/15 text-urgent-light hover:bg-urgent/25; }
+  .btn-chip { @apply inline-flex min-h-11 items-center gap-2 rounded-xl bg-ice-blue px-4 text-sm font-semibold text-blue-action hover:bg-[#D9EBFF]; }
+  .btn-prompt { @apply inline-flex min-h-11 items-center gap-2 rounded-xl bg-ice-blue px-4 text-start text-sm font-medium text-blue-action hover:bg-[#D9EBFF] disabled:opacity-50; }
+  .icon-btn { @apply inline-grid h-11 w-11 shrink-0 place-items-center rounded-xl hover:bg-black/5 disabled:opacity-40 disabled:cursor-not-allowed; }
+
+  /* Inputs: 12 px radius, icon on the left, sky-blue focus border */
+  .input-dark { @apply h-12 w-full rounded-xl border border-white/20 bg-navy-900/60 px-4 text-sm text-white placeholder:text-slate-300/80 focus:border-sky-brand focus:outline-none; }
+  .input-light { @apply h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-navy-900 focus:border-sky-brand focus:outline-none disabled:bg-slate-50; }
+  textarea.input-light, textarea.input-dark { @apply h-auto py-3; }
+  .label-dark { @apply mb-1.5 block text-sm font-medium text-white; }
+  .label-light { @apply mb-1.5 block text-sm font-medium text-navy-900; }
+  .field-error { @apply mt-1 flex items-center gap-1 text-xs font-medium text-urgent-light; }
+  .field-error-light { @apply mt-1 flex items-center gap-1 text-xs font-medium text-[#A5212A]; }
+
+  .link { @apply text-blue-action underline-offset-2 hover:underline; }
+  .link-dark { @apply text-sky-brand underline-offset-2 hover:underline; }
+
+  .bubble-ai { @apply max-w-[85%] rounded-2xl rounded-ss-sm border border-transparent bg-ice-blue px-4 py-3 text-sm text-navy-900; }
+  .bubble-user { @apply max-w-[85%] rounded-2xl rounded-se-sm bg-blue-action px-4 py-3 text-sm text-white; }
+
+  .alert-info { @apply flex items-start gap-3 rounded-2xl bg-ice-blue p-4 text-sm text-navy-900; }
+  .alert-error { @apply flex items-start gap-3 rounded-2xl border border-urgent/40 bg-[#FDECEC] p-4 text-sm text-[#A5212A]; }
+  .alert-success { @apply flex items-start gap-3 rounded-2xl border border-success/40 bg-[#E3F5EC] p-4 text-sm text-[#0F6B45]; }
+
+  .slot { @apply min-h-11 rounded-xl border border-sky-brand/30 bg-ice-blue px-2 text-sm font-medium text-navy-900 hover:border-blue-action disabled:cursor-not-allowed disabled:border-transparent disabled:bg-slate-100 disabled:text-slate-400 disabled:line-through; }
+  .slot-selected { @apply border-blue-action bg-blue-action text-white; }
+}
+
+@layer utilities {
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+}
+
+/* ===== Leaflet markers ===== */
+.mn-pin {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+  font: 700 14px/1 var(--font-sans); color: #fff; border: 2px solid #fff; box-shadow: var(--shadow-soft);
+}
+.mn-pin-hospital { background: #0A5BD6; }
+.mn-pin-patient { background: #E5484D; border-radius: 50% 50% 50% 4px; }
+.mn-pin-selected { background: #0F3557; outline: 3px solid #4DB8FF; }
+.leaflet-container { font-family: var(--font-sans); background: #EAF4FF; }
+.leaflet-container a { color: #0A5BD6; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

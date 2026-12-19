@@ -1,0 +1,11 @@
+vendor
+node_modules
+.env
+database/database.sqlite
+storage/logs/*
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/app/private/*
+.phpunit.cache
+tests

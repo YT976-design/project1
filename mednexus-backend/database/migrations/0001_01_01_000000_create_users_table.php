@@ -14,6 +14,14 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            // doctor | staff — patients use the app without an account.
+            $table->string('role', 20)->default('doctor')->index();
+            $table->string('phone', 50)->nullable();
+            $table->string('avatar_url')->nullable();
+            $table->unsignedBigInteger('hospital_id')->nullable()->index();
+            // New professional accounts must be approved before they can sign in.
+            $table->boolean('is_active')->default(true);
+            $table->string('locale', 5)->default('en');
             $table->rememberToken();
             $table->timestamps();
         });

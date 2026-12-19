@@ -14,6 +14,12 @@ return [
     |
     */
 
+    'ai' => [
+        'url' => env('AI_SERVICE_URL', 'http://localhost:8001'),
+        'key' => env('AI_SERVICE_KEY'),
+        'timeout' => (int) env('AI_SERVICE_TIMEOUT', 60),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],
