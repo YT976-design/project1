@@ -30,6 +30,15 @@ Medical platform for **patients** (find a doctor, book a 20-minute slot, request
 - **Real time (Reverb)**: `staff.urgent` (private, staff only) receives new/updated requests; the patient follows `urgent.{uuid}` (unguessable id, patient-safe payload); `doctor.{id}` (private) refreshes "Patients for Today".
 - **AI assistant**: LangGraph `retrieve → generate`. Qdrant + multilingual embeddings for retrieval; Claude (`claude-opus-5-5`, server-side refusal fallback) writes an answer that cites the passages. Without `ANTHROPIC_API_KEY` it returns the quoted reference passages instead (extractive mode), so it always works. Proxied through Laravel (`POST /api/ai/chat`) so auth, roles and rate limits stay in one place.
 
+## Online demo (GitHub Pages)
+
+The repository publishes a **browser-only demo** at `https://<owner>.github.io/<repo>/` (for this repo: https://yt976-design.github.io/project1/). GitHub Pages can only host static files, so in the demo the API is emulated in the browser with the same illustrative data; bookings and urgent requests are saved only in the visitor's browser (a **Reset demo** button is shown). Open the staff dashboard in a second tab to see urgent requests and responses arrive in real time. The AI assistant answers from the built-in reference library. The full stack (Laravel, PostGIS, Reverb, Claude) runs with Docker, below.
+
+**One-time setup after pushing:**
+1. Repository **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. Push to `main` (or run *Actions → Deploy demo to GitHub Pages → Run workflow*). It takes about 2 minutes.
+3. On the repository home page, click ⚙ next to **About** and tick **Use your GitHub Pages website** — the link appears in the sidebar.
+
 ## Quick start (new computer)
 
 **You need:** [Docker Desktop](https://www.docker.com/products/docker-desktop/) (running) and Git. Nothing else — no PHP, Node or Python to install, and **no account or API key is required**.

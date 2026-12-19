@@ -1,9 +1,12 @@
 export interface AppConfig {
+  /** Static demo (GitHub Pages): the API is emulated in the browser, see src/app/demo. */
+  demo: boolean;
   apiUrl: string;
   reverb: { key: string; host: string; port: number; scheme: 'http' | 'https' };
 }
 
 interface RawConfig {
+  demo?: boolean;
   apiUrl?: string;
   reverb?: { key?: string; host?: string; port?: number; scheme?: string };
 }
@@ -15,6 +18,7 @@ export function loadConfig(): AppConfig {
   const scheme = (raw.reverb?.scheme || loc?.protocol.replace(':', '') || 'http') as 'http' | 'https';
   const defaultPort = Number(loc?.port) || (scheme === 'https' ? 443 : 80);
   return {
+    demo: raw.demo === true,
     apiUrl: (raw.apiUrl || '/api').replace(/\/$/, ''),
     reverb: {
       key: raw.reverb?.key || 'mednexus-key',

@@ -45,6 +45,8 @@ export const en = {
   'status.Offline': 'Offline',
 
   // header / footer
+  'demo.banner': 'Online demo — illustrative data, saved only in your browser. Open the staff dashboard in a second tab to see real-time updates.',
+  'demo.reset': 'Reset demo',
   'nav.services': 'Services',
   'nav.location': 'Location',
   'nav.contact': 'Contact',

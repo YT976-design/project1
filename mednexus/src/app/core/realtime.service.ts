@@ -38,8 +38,23 @@ export class RealtimeService {
     return this.echo;
   }
 
+  /** Demo mode: same API, delivered across browser tabs with BroadcastChannel instead of Reverb. */
+  private listenDemo<T>(channel: string, events: Record<string, Handler<T>>): () => void {
+    let offs: (() => void)[] = [];
+    let cancelled = false;
+    void import('../demo/demo-bus').then((bus) => {
+      if (cancelled) return;
+      offs = Object.entries(events).map(([event, handler]) => bus.demoListen(channel, event, (p) => handler(p as T)));
+    });
+    return () => {
+      cancelled = true;
+      offs.forEach((off) => off());
+    };
+  }
+
   /** Public channel (e.g. a patient following "urgent.{uuid}"). Returns an unsubscribe function. */
   listenPublic<T>(channel: string, event: string, handler: Handler<T>): () => void {
+    if (APP_CONFIG.demo) return this.listenDemo(channel, { [event]: handler });
     try {
       this.client().channel(channel).listen(`.${event}`, handler);
     } catch (e) {
@@ -50,6 +65,7 @@ export class RealtimeService {
 
   /** Private channel (staff.urgent, doctor.{id}). */
   listenPrivate<T>(channel: string, events: Record<string, Handler<T>>): () => void {
+    if (APP_CONFIG.demo) return this.listenDemo(`private-${channel}`, events);
     try {
       const ch = this.client().private(channel);
       for (const [event, handler] of Object.entries(events)) ch.listen(`.${event}`, handler);
@@ -61,11 +77,16 @@ export class RealtimeService {
 
   /** 'connected' | 'connecting' | 'unavailable' | ... */
   state(): string {
+    if (APP_CONFIG.demo) return 'connected';
     const connector = this.echo?.connector as unknown as { pusher?: { connection?: { state?: string } } } | undefined;
     return connector?.pusher?.connection?.state ?? 'initialized';
   }
 
   onStateChange(handler: (state: string) => void): void {
+    if (APP_CONFIG.demo) {
+      setTimeout(() => handler('connected'), 0);
+      return;
+    }
     const connector = this.client().connector as unknown as {
       pusher?: { connection?: { bind: (e: string, cb: (s: { current: string }) => void) => void } };
     };

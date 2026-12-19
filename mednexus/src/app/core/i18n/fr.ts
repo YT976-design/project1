@@ -43,6 +43,8 @@ export const fr: Dictionary = {
   'status.Online': 'En ligne',
   'status.Offline': 'Hors ligne',
 
+  'demo.banner': 'Démo en ligne — données illustratives, enregistrées uniquement dans votre navigateur. Ouvrez le tableau de bord du personnel dans un second onglet pour voir le temps réel.',
+  'demo.reset': 'Réinitialiser la démo',
   'nav.services': 'Services',
   'nav.location': 'Localisation',
   'nav.contact': 'Contact',

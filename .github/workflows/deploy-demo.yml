@@ -1,0 +1,65 @@
+# Publishes the online demo of MedNexus to GitHub Pages on every push to main.
+# GitHub Pages only hosts static files, so this build runs in "demo mode": the API is emulated in
+# the browser with illustrative data (see mednexus/src/app/demo). The full stack runs with Docker.
+#
+# One-time setup: repository Settings → Pages → Build and deployment → Source: "GitHub Actions".
+name: Deploy demo to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mednexus
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: mednexus/package-lock.json
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Build (served from https://<owner>.github.io/<repo>/)
+        run: npx ng build --configuration production --base-href "/${{ github.event.repository.name }}/"
+
+      - name: Demo configuration and SPA fallback
+        run: |
+          OUT=dist/mednexus/browser
+          cat > "$OUT/config.js" <<'JS'
+          // GitHub Pages demo: no backend, the API is emulated in the browser.
+          window.__MEDNEXUS_CONFIG__ = { demo: true, apiUrl: '/api', reverb: { key: 'demo' } };
+          JS
+          # Deep links (/patient, /urgent, …) must load the Angular app too.
+          cp "$OUT/index.html" "$OUT/404.html"
+          touch "$OUT/.nojekyll"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: mednexus/dist/mednexus/browser
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
